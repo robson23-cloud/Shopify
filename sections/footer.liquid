@@ -1,0 +1,82 @@
+{% comment %}
+  Site footer — ported from SiteFooter.dc.html: a TrustStrip band on
+  gray-100, then an ink footer with brand/newsletter, Shop/Services/Info
+  link columns, and a bottom bar with copyright + social icons.
+{% endcomment %}
+<footer class="odf-footer">
+  <div class="odf-footer__trust">
+    <div class="odf-container">
+      {%- render 'trust-strip' -%}
+    </div>
+  </div>
+
+  <div class="odf-footer__main">
+    <div class="odf-container">
+      <div class="odf-footer__grid">
+        <div class="odf-footer__brand">
+          <img src="{{ 'odf-logo-fabpro-large.png' | asset_url }}" alt="{{ shop.name | default: 'FabPro' }}" width="200" height="44" loading="lazy">
+          <p class="odf-footer__blurb">Gear built by the people who actually use it. Designed in Australia by welders, for welders — plus laser cutting and fabrication out of our Perth workshop.</p>
+
+          {%- form 'customer', id: 'footer-newsletter-form', class: 'odf-footer__signup' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <span class="odf-footer__signup-label">Stay in the Loop — Deals &amp; New Products</span>
+            <div class="odf-footer__signup-row">
+              <label for="footer-newsletter-email" class="odf-visually-hidden">Email address</label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                name="contact[email]"
+                placeholder="Email address"
+                class="odf-footer__signup-input"
+                required
+              >
+              {%- render 'button', label: 'Sign up', variant: 'primary', type: 'submit' -%}
+            </div>
+            {%- if form.posted_successfully? -%}
+              <p style="margin:0;font-size:13px;color:var(--odf-green)">Thanks for getting in touch!</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+
+        <div class="odf-footer__col">
+          <span class="odf-footer__col-title">Shop</span>
+          <a href="{{ routes.all_products_collection_url }}">Fabpro Welding Belt</a>
+          <a href="{{ routes.all_products_collection_url }}">Fabpro Welding Jacket</a>
+          <a href="{{ routes.all_products_collection_url }}">Fabricated Products &amp; Mods</a>
+          <a href="{{ routes.all_products_collection_url }}">All Products</a>
+        </div>
+
+        <div class="odf-footer__col">
+          <span class="odf-footer__col-title">Services</span>
+          <a href="{{ pages['laser-cutting'].url | default: '/pages/laser-cutting' }}">Laser Cutting</a>
+          <a href="{{ pages['laser-cutting'].url | default: '/pages/laser-cutting' }}">Bending &amp; Forming</a>
+          <a href="{{ pages['laser-cutting'].url | default: '/pages/laser-cutting' }}">Get a Laser Cutting Quote</a>
+        </div>
+
+        <div class="odf-footer__col">
+          <span class="odf-footer__col-title">Info</span>
+          <a href="{{ blogs.news.url | default: '/blogs/news' }}">Blog</a>
+          <a href="{{ pages['our-story'].url | default: routes.root_url }}">Our Story</a>
+          <a href="{{ pages['shipping-returns'].url | default: routes.root_url }}">Shipping &amp; Returns</a>
+          <a href="{{ pages.contact.url | default: routes.root_url }}">Contact</a>
+        </div>
+      </div>
+
+      <div class="odf-footer__bottom">
+        <span class="odf-footer__copy">© {{ shop.name | default: 'Onedown Fab' }} {{ 'now' | date: '%Y' }} · Perth, Western Australia · Prices in AUD</span>
+        <div class="odf-footer__social">
+          {%- if settings.social_facebook_link -%}<a href="{{ settings.social_facebook_link }}" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{%- endif -%}
+          {%- if settings.social_instagram_link -%}<a href="{{ settings.social_instagram_link }}" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{%- endif -%}
+          {%- if settings.social_youtube_link -%}<a href="{{ settings.social_youtube_link }}" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

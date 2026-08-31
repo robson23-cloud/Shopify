@@ -1,0 +1,29 @@
+{% comment %}
+  Renders the design system's SectionHeading (components/layout/SectionHeading.jsx).
+
+  Accepts:
+    eyebrow    -- optional small uppercase label above the title
+    title      -- required
+    subtitle   -- optional
+    align      -- left | center (default: left)
+    level      -- heading level, 2-4 (default: 2)
+    on_dark    -- true when placed on a dark background
+    uppercase  -- true to uppercase the title
+{% endcomment %}
+{%- assign heading_level = level | default: 2 -%}
+<div class="odf-section-heading{% if align == 'center' %} odf-section-heading--center{% endif %}">
+  {%- if eyebrow -%}
+    <p class="odf-eyebrow{% if on_dark %} odf-section-heading__eyebrow--on-dark{% endif %}">{{ eyebrow }}</p>
+  {%- endif -%}
+  {%- assign heading_class = 'odf-section-heading__title' -%}
+  {%- if uppercase %}{% assign heading_class = heading_class | append: ' odf-section-heading__title--upper' %}{% endif -%}
+  {%- if on_dark %}{% assign heading_class = heading_class | append: ' odf-section-heading__title--on-dark' %}{% endif -%}
+  {%- case heading_level -%}
+    {%- when 3 -%}<h3 class="{{ heading_class }}">{{ title }}</h3>
+    {%- when 4 -%}<h4 class="{{ heading_class }}">{{ title }}</h4>
+    {%- else -%}<h2 class="{{ heading_class }}">{{ title }}</h2>
+  {%- endcase -%}
+  {%- if subtitle -%}
+    <p class="odf-section-heading__subtitle{% if on_dark %} odf-section-heading__subtitle--on-dark{% endif %}">{{ subtitle }}</p>
+  {%- endif -%}
+</div>

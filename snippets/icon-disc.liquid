@@ -1,0 +1,20 @@
+{% comment %}
+  Renders the design system's IconDisc (components/core/Icon.jsx): a 40px
+  circle, 2px red ring, white glyph. Icon glyphs use Font Awesome 6 Free
+  (substitution documented in the design system's tokens/fonts.css — the
+  storefront's own icon-fluid webfont binary isn't part of this bundle).
+
+  Accepts:
+    fa      -- required, e.g. "fa-solid fa-magnifying-glass"
+    label   -- accessible label
+    url     -- optional link target
+{% endcomment %}
+{%- if url -%}
+<a href="{{ url }}" class="odf-icon-disc" aria-label="{{ label }}">
+  <i class="{{ fa }} odf-icon" aria-hidden="true"></i>
+</a>
+{%- else -%}
+<span class="odf-icon-disc" role="img" aria-label="{{ label }}">
+  <i class="{{ fa }} odf-icon" aria-hidden="true"></i>
+</span>
+{%- endif -%}

@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider"
+    },
+    "lines-of-business": {
+      "type": "lines-of-business"
+    },
+    "featured-products": {
+      "type": "featured-products"
+    },
+    "laser-cutting-band": {
+      "type": "laser-cutting-band"
+    },
+    "why-fabpro": {
+      "type": "why-fabpro"
+    },
+    "customer-photo-wall": {
+      "type": "customer-photo-wall"
+    },
+    "brand-story": {
+      "type": "brand-story"
+    },
+    "faq": {
+      "type": "faq"
+    }
+  },
+  "order": [
+    "hero",
+    "lines-of-business",
+    "featured-products",
+    "laser-cutting-band",
+    "why-fabpro",
+    "customer-photo-wall",
+    "brand-story",
+    "faq"
+  ]
+}

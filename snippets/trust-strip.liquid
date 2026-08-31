@@ -1,0 +1,23 @@
+{% comment %}
+  Renders the design system's TrustStrip (components/commerce/TrustStrip.jsx).
+  Used above the footer (and, per the design system readme, in the cart
+  drawer) — the four reassurance items are theme-native, not products.
+{% endcomment %}
+<div class="odf-trust-strip">
+  <div class="odf-trust-strip__item">
+    <i class="fa-solid fa-lock" style="color:var(--odf-red)" aria-hidden="true"></i>
+    <span class="odf-trust-strip__text">Secure Checkout<br><span>Protected payments</span></span>
+  </div>
+  <div class="odf-trust-strip__item">
+    <i class="fa-solid fa-rotate-left" style="color:var(--odf-red)" aria-hidden="true"></i>
+    <span class="odf-trust-strip__text">30-Day Returns<br><span>Money-back guarantee</span></span>
+  </div>
+  <div class="odf-trust-strip__item">
+    <i class="fa-solid fa-truck-fast" style="color:var(--odf-red)" aria-hidden="true"></i>
+    <span class="odf-trust-strip__text">Fast Australian Dispatch<br><span>Ships next business day</span></span>
+  </div>
+  <div class="odf-trust-strip__item">
+    <i class="fa-solid fa-certificate" style="color:var(--odf-red)" aria-hidden="true"></i>
+    <span class="odf-trust-strip__text">Designed &amp; Made in Australia<br><span>Apparel designed in AU; fabricated goods Australian made</span></span>
+  </div>
+</div>

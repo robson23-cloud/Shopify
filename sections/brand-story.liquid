@@ -1,0 +1,47 @@
+{% comment %}
+  Brand story — ported from Homepage.dc.html's "STORY" section: editorial
+  photo left, SectionHeading + copy + CTA right.
+{% endcomment %}
+{%- if section.settings.image -%}
+  {%- assign story_image_url = section.settings.image | image_url: width: 1200 -%}
+{%- else -%}
+  {%- assign story_image_url = 'odf-fabpro-story.jpg' | asset_url -%}
+{%- endif -%}
+<section class="odf-container" style="padding:70px 15px">
+  <div class="odf-story">
+    <img src="{{ story_image_url }}" alt="{{ section.settings.image_alt | default: 'The ODFab workshop' }}" class="odf-story__img" loading="lazy" width="700" height="420">
+    <div class="odf-story__copy">
+      {%- render 'section-heading', eyebrow: section.settings.eyebrow, title: section.settings.title, uppercase: true -%}
+      <p class="odf-story__text">{{ section.settings.body }}</p>
+      {%- render 'button', label: section.settings.cta_label, url: section.settings.cta_url, variant: 'outline-dark' -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "The ODFab workshop" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Made on the workshop floor" },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Onedown Fab is a Perth fabrication shop. We got sick of gear that failed mid-shift, so we built our own — and it turned out other welders wanted it too. Our fabricated goods are proudly Australian-made; our apparel is designed locally in Australia with skilled international manufacturing partners."
+    },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Read the story" },
+    { "type": "url", "id": "cta_url", "label": "Button link" }
+  ],
+  "default": {
+    "settings": {
+      "cta_url": "/blogs/news"
+    }
+  },
+  "presets": [
+    { "name": "Brand story" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{% comment %}
+  Renders the design system's FeatureCard (components/layout/FeatureCard.jsx).
+
+  Accepts:
+    image_url  -- required
+    title      -- required
+    body       -- required
+{% endcomment %}
+<div class="odf-feature-card">
+  {%- if image_url -%}
+    <img src="{{ image_url }}" alt="" loading="lazy" width="600" height="260">
+  {%- endif -%}
+  <h3 class="odf-feature-card__title">{{ title }}</h3>
+  <p class="odf-feature-card__body">{{ body }}</p>
+</div>

@@ -1,0 +1,34 @@
+{% comment %}
+  Renders the design system's Button (components/core/Button.jsx).
+
+  Accepts:
+    label      -- required, button text
+    url        -- optional; renders <a> when present, <button type="submit"> otherwise
+    variant    -- primary | secondary | white | dark | outline-primary | outline-dark | outline-white (default: primary)
+    size       -- sm | md | lg (default: md)
+    block      -- true to render full width
+    disabled   -- true to render disabled
+    type       -- button type when no url is given (default: "button")
+    class      -- extra classes to append
+{% endcomment %}
+{%- assign btn_variant = variant | default: 'primary' -%}
+{%- assign btn_size = size | default: 'md' -%}
+{%- assign has_sheen = false -%}
+{%- if btn_variant == 'primary' or btn_variant == 'secondary' -%}{%- assign has_sheen = true -%}{%- endif -%}
+{%- capture btn_class -%}
+  odf-btn odf-btn--{{ btn_variant }}
+  {%- if btn_size != 'md' %} odf-btn--{{ btn_size }}{% endif -%}
+  {%- if block %} odf-btn--block{% endif -%}
+  {%- if class %} {{ class }}{% endif -%}
+{%- endcapture -%}
+{%- if url -%}
+<a href="{{ url }}" class="{{ btn_class | strip_newlines | strip }}"{% if disabled %} aria-disabled="true"{% endif %}>
+  {%- if has_sheen %}<span class="odf-btn__sheen" aria-hidden="true"></span>{% endif -%}
+  <span class="odf-btn__label">{{ label }}</span>
+</a>
+{%- else -%}
+<button type="{{ type | default: 'button' }}" class="{{ btn_class | strip_newlines | strip }}"{% if disabled %} disabled{% endif %}>
+  {%- if has_sheen %}<span class="odf-btn__sheen" aria-hidden="true"></span>{% endif -%}
+  <span class="odf-btn__label">{{ label }}</span>
+</button>
+{%- endif -%}

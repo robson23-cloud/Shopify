@@ -1,0 +1,82 @@
+{% comment %}
+  Three lines of business — ported verbatim from Homepage.dc.html's
+  "THREE LINES OF BUSINESS" grid: FabPro Gear, Laser Cutting & Bending,
+  Fabricated Products & Mods.
+{% endcomment %}
+<section class="odf-container" style="padding:60px 15px 10px">
+  <div class="odf-lob">
+    {%- assign fallback_images = 'odf-belt-hero.jpg,odf-laser-cutting-sparks.jpg,odf-nitrogen-containers.jpg' | split: ',' -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'line' -%}
+        {%- assign fallback_image = fallback_images[forloop.index0] | default: fallback_images[0] -%}
+        {%- if block.settings.image -%}
+          {%- assign line_image_url = block.settings.image | image_url: width: 800 -%}
+        {%- else -%}
+          {%- assign line_image_url = fallback_image | asset_url -%}
+        {%- endif -%}
+        <a href="{{ block.settings.url }}" class="odf-lob__card" {{ block.shopify_attributes }}>
+          <img src="{{ line_image_url }}" alt="{{ block.settings.title }}" class="odf-lob__img" loading="lazy" width="460" height="210">
+          <div class="odf-lob__body">
+            <h3 class="odf-lob__title">{{ block.settings.title }}</h3>
+            <p class="odf-lob__desc">{{ block.settings.description }}</p>
+            <span class="odf-lob__cta">{{ block.settings.cta_label }} →</span>
+          </div>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lines of business",
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line of business",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "cta_label", "label": "Link label" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "default": {
+    "blocks": [
+      {
+        "type": "line",
+        "settings": {
+          "title": "FabPro Gear",
+          "description": "The Fabpro Welding Belt and Jacket — heavy-duty replacements for stock PAPR gear, designed in Australia by welders.",
+          "cta_label": "Shop the range",
+          "url": "/collections/all"
+        }
+      },
+      {
+        "type": "line",
+        "settings": {
+          "title": "Laser Cutting & Bending",
+          "description": "Fiber-laser cutting in mild steel, aluminium and stainless. Tolerances up to +/- 0.5mm, prototypes through production runs.",
+          "cta_label": "Get a quote",
+          "url": "/pages/laser-cutting"
+        }
+      },
+      {
+        "type": "line",
+        "settings": {
+          "title": "Fabricated Products & Mods",
+          "description": "Welding tables and fixtures, liquid nitrogen cooling containers, and automotive parts like the VT–VZ hydraulic handbrake kit.",
+          "cta_label": "Browse products",
+          "url": "/collections/all"
+        }
+      }
+    ]
+  },
+  "presets": [
+    { "name": "Lines of business" }
+  ]
+}
+{% endschema %}

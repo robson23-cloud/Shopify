@@ -1,0 +1,121 @@
+{% comment %}
+  Homepage hero — ported from Homepage.dc.html's rotating, EPSA-style hero.
+  Cross-fades through its slide blocks every 6s (Component.state.idx in the
+  original); "auto_rotate" toggles the rotation the same way the design's
+  autoRotate prop did. Falls back to the first slide with no JS.
+{% endcomment %}
+<section
+  class="odf-hero"
+  data-hero
+  data-auto-rotate="{{ section.settings.auto_rotate }}"
+  data-interval="6000"
+>
+  {%- assign fallback_images = 'odf-belt-hero.jpg,odf-laser-cutting-sparks.jpg,odf-nitrogen-containers.jpg' | split: ',' -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'slide' -%}
+      {%- assign fallback_image = fallback_images[forloop.index0] | default: fallback_images[0] -%}
+      {%- if block.settings.image -%}
+        {%- assign slide_image_url = block.settings.image | image_url: width: 1920 -%}
+      {%- else -%}
+        {%- assign slide_image_url = fallback_image | asset_url -%}
+      {%- endif -%}
+      <div
+        class="odf-hero__slide{% if forloop.first %} is-active{% endif %}"
+        data-hero-slide
+        aria-hidden="{% unless forloop.first %}true{% else %}false{% endunless %}"
+        style="background-image:url('{{ slide_image_url }}')"
+        {{ block.shopify_attributes }}
+      >
+        <div class="odf-hero__scrim"></div>
+        <div class="odf-hero__content">
+          <span class="odf-hero__eyebrow">{{ block.settings.eyebrow }}</span>
+          <h1 class="odf-hero__title">{{ block.settings.title }}</h1>
+          <p class="odf-hero__sub">{{ block.settings.subtitle }}</p>
+          <div class="odf-hero__ctas">
+            {%- render 'button', label: block.settings.cta_label, url: block.settings.cta_url, variant: 'primary', size: 'lg' -%}
+            {%- render 'button', label: 'Shop all', url: routes.all_products_collection_url, variant: 'outline-white', size: 'lg' -%}
+          </div>
+          <div class="odf-hero__dots">
+            {%- for dot_block in section.blocks -%}
+              {%- if dot_block.type == 'slide' -%}
+                <button
+                  type="button"
+                  class="odf-hero__dot{% if forloop.first %} is-active{% endif %}"
+                  data-hero-dot
+                  data-hero-dot-index="{{ forloop.index0 }}"
+                  aria-label="Go to slide {{ forloop.index }}"
+                ></button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto-rotate slides",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "subtitle", "label": "Subtitle" },
+        { "type": "text", "id": "cta_label", "label": "Button label" },
+        { "type": "url", "id": "cta_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "default": {
+    "blocks": [
+      {
+        "type": "slide",
+        "settings": {
+          "eyebrow": "FabPro Gear",
+          "title": "The last welding belt you’ll buy",
+          "subtitle": "The Fabpro Welding Belt — a heavy-duty replacement for your stock PAPR belt. Designed in Australia by welders.",
+          "cta_label": "Shop the Fabpro Belt",
+          "cta_url": "/collections/all"
+        }
+      },
+      {
+        "type": "slide",
+        "settings": {
+          "eyebrow": "Laser Cutting",
+          "title": "Your parts, cut to +/- 0.5mm",
+          "subtitle": "Fiber-laser cutting and bending in mild steel, aluminium and stainless. Prototypes through production.",
+          "cta_label": "Get a Laser Cutting Quote",
+          "cta_url": "/pages/laser-cutting"
+        }
+      },
+      {
+        "type": "slide",
+        "settings": {
+          "eyebrow": "Fabricated Products",
+          "title": "Built in Perth. Built to work.",
+          "subtitle": "Welding tables, fixtures, nitrogen cooling containers and the VT–VZ Commodore hydraulic handbrake kit.",
+          "cta_label": "Browse products",
+          "cta_url": "/collections/all"
+        }
+      }
+    ]
+  },
+  "presets": [
+    { "name": "Hero slider" }
+  ]
+}
+{% endschema %}

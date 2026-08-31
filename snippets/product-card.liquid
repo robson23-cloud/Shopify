@@ -1,0 +1,47 @@
+{% comment %}
+  Renders the design system's ProductCard (components/commerce/ProductCard.jsx):
+  square hairline card, contained square photo, uppercase vendor eyebrow,
+  16px/600 title, 15px/800 red price, and an "Add to Cart" button that
+  slides up from +80px to +6px on hover (see .odf-product-card__cta in
+  theme.css) — that hover-reveal is expected behaviour, not a bug.
+
+  This section's four products are the fixed homepage demo set from the
+  design (Fabpro Welding Belt, Fabpro Welding Jacket, VT-VZ Handbrake Kit,
+  ODFab Welding Table) rather than a live collection, so all fields are
+  passed in directly.
+
+  Accepts:
+    image_url     -- required
+    title         -- required
+    price         -- required, formatted string e.g. "$195.00"
+    compare_price -- optional, formatted string, rendered struck through
+    vendor        -- default "Onedown Fab"
+    badge         -- optional badge text
+    badge_tone    -- primary | dark | warning (default: warning)
+    url           -- required product link
+{% endcomment %}
+{%- assign card_vendor = vendor | default: 'Onedown Fab' -%}
+{%- assign card_tone = badge_tone | default: 'warning' -%}
+<div class="odf-product-card">
+  {%- if badge -%}
+    <span class="odf-product-card__badge">
+      <span class="odf-badge odf-badge--{{ card_tone }}">{{ badge }}</span>
+    </span>
+  {%- endif -%}
+  <a href="{{ url }}" class="odf-product-card__media">
+    <img src="{{ image_url }}" alt="{{ title }}" loading="lazy" width="600" height="600">
+  </a>
+  <div class="odf-product-card__body">
+    <p class="odf-eyebrow">{{ card_vendor }}</p>
+    <h6 class="odf-product-card__title"><a href="{{ url }}">{{ title }}</a></h6>
+    <div class="odf-product-card__price-row">
+      <span class="odf-product-card__price">{{ price }}</span>
+      {%- if compare_price -%}
+        <span class="odf-product-card__compare">{{ compare_price }}</span>
+      {%- endif -%}
+    </div>
+    <div class="odf-product-card__cta-wrap">
+      {%- render 'button', label: 'Add to Cart', url: url, variant: 'primary', size: 'sm', block: true, class: 'odf-product-card__cta' -%}
+    </div>
+  </div>
+</div>

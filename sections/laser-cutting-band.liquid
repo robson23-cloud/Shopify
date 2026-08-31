@@ -1,0 +1,125 @@
+{% comment %}
+  Laser cutting band — ported from Homepage.dc.html's SendCutSend-style
+  "LASER CUTTING BAND": dark full-bleed section, 3-step process, and an "in
+  stock" materials strip (mild steel / aluminium / stainless).
+{% endcomment %}
+{%- if section.settings.background_image -%}
+  {%- assign laser_band_bg_url = section.settings.background_image | image_url: width: 1920 -%}
+{%- else -%}
+  {%- assign laser_band_bg_url = 'odf-laser-cutting-sparks.jpg' | asset_url -%}
+{%- endif -%}
+<section class="odf-laser-band">
+  <img
+    src="{{ laser_band_bg_url }}"
+    alt=""
+    class="odf-laser-band__bg"
+    loading="lazy"
+  >
+  <div class="odf-laser-band__inner">
+    <div class="odf-laser-band__copy">
+      <span class="odf-laser-band__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="odf-laser-band__title">{{ section.settings.title }}</h2>
+      <p class="odf-laser-band__sub">{{ section.settings.subtitle }}</p>
+      <div class="odf-laser-band__steps">
+        {%- assign step_number = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            {%- assign step_number = step_number | plus: 1 -%}
+            <div class="odf-laser-band__step" {{ block.shopify_attributes }}>
+              <span class="odf-laser-band__step-no">{{ step_number | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="odf-laser-band__step-label">{{ block.settings.label }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div style="margin-top:10px">
+        {%- render 'button', label: section.settings.cta_label, url: section.settings.cta_url, variant: 'primary', size: 'lg' -%}
+      </div>
+    </div>
+    <div class="odf-laser-band__materials">
+      <span class="odf-laser-band__materials-label">Materials in stock</span>
+      <div class="odf-laser-band__materials-grid">
+        {%- assign fallback_images = 'odf-material-mild-steel.png,odf-material-aluminium.png,odf-material-stainless.png' | split: ',' -%}
+        {%- assign material_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'material' -%}
+            {%- assign fallback_image = fallback_images[material_index] | default: fallback_images[0] -%}
+            {%- if block.settings.image -%}
+              {%- assign material_image_url = block.settings.image | image_url: width: 400 -%}
+            {%- else -%}
+              {%- assign material_image_url = fallback_image | asset_url -%}
+            {%- endif -%}
+            <div class="odf-material-tile" {{ block.shopify_attributes }}>
+              <img src="{{ material_image_url }}" alt="{{ block.settings.name }}" loading="lazy" width="200" height="110">
+              <div class="odf-material-tile__body">
+                <span class="odf-material-tile__name">{{ block.settings.name }}</span>
+                <span class="odf-material-tile__range">{{ block.settings.thickness }}</span>
+              </div>
+            </div>
+            {%- assign material_index = material_index | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <span class="odf-laser-band__note">{{ section.settings.materials_note }}</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Laser cutting band",
+  "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Laser cutting" },
+    { "type": "text", "id": "title", "label": "Title", "default": "From DXF to cut parts, fast" },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Send us your file — we cut it on our fiber laser and get it to your door. No CAD? Send a sketch and we'll sort the rest."
+    },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get a Laser Cutting Quote" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    {
+      "type": "text",
+      "id": "materials_note",
+      "label": "Materials note",
+      "default": "Tolerances up to +/- 0.5mm · Prototyping through production"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process step",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Step label" }
+      ]
+    },
+    {
+      "type": "material",
+      "name": "Material",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "thickness", "label": "Thickness range" }
+      ]
+    }
+  ],
+  "default": {
+    "settings": {
+      "cta_url": "/pages/laser-cutting"
+    },
+    "blocks": [
+      { "type": "step", "settings": { "label": "Upload your DXF, DWG or a sketch" } },
+      { "type": "step", "settings": { "label": "We quote it — material, quantity, bends" } },
+      { "type": "step", "settings": { "label": "Cut to +/- 0.5mm and shipped Australia-wide" } },
+      { "type": "material", "settings": { "name": "Mild Steel", "thickness": "1–16mm" } },
+      { "type": "material", "settings": { "name": "Aluminium", "thickness": "1–10mm" } },
+      { "type": "material", "settings": { "name": "Stainless", "thickness": "1–12mm" } }
+    ]
+  },
+  "presets": [
+    { "name": "Laser cutting band" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{% comment %}
+  FAQ — ported from Homepage.dc.html's "FAQ" section: a centered
+  SectionHeading over an accordion, first question open by default, one
+  open at a time (Component.state.faqOpen in the original).
+{% endcomment %}
+<section class="odf-faq" data-faq>
+  {%- render 'section-heading', eyebrow: section.settings.eyebrow, title: section.settings.title, align: 'center', uppercase: true -%}
+  <div class="odf-faq__list">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'question' -%}
+        <div class="odf-faq__item{% if forloop.first %} is-open{% endif %}" data-faq-item {{ block.shopify_attributes }}>
+          <button type="button" class="odf-faq__q" data-faq-trigger aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+            {{ block.settings.question }}
+            <span class="odf-faq__glyph" data-faq-glyph aria-hidden="true">{% if forloop.first %}−{% else %}+{% endif %}</span>
+          </button>
+          <p class="odf-faq__a">{{ block.settings.answer }}</p>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions" },
+    { "type": "text", "id": "title", "label": "Title", "default": "FAQs" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "question",
+        "settings": {
+          "question": "Will the Fabpro Belt fit my PAPR unit?",
+          "answer": "Yes — it's a drop-in replacement for the standard 3M Adflo belt and fits most common PAPR units. If you're unsure, send us a photo of your setup and we'll confirm."
+        }
+      },
+      {
+        "type": "question",
+        "settings": {
+          "question": "How fast do you ship?",
+          "answer": "In-stock gear ships next business day from Perth, Australia-wide. Made-to-order fabricated items have lead times shown on their product pages."
+        }
+      },
+      {
+        "type": "question",
+        "settings": {
+          "question": "What's your returns policy?",
+          "answer": "30-day money-back guarantee on apparel and gear. If it's not right, send it back in original condition for a full refund."
+        }
+      },
+      {
+        "type": "question",
+        "settings": {
+          "question": "Is your gear Australian made?",
+          "answer": "Fabricated goods — welding tables, fixtures, containers, automotive parts — are made in our Perth workshop. Belts, jackets and apparel are designed in Australia and made with skilled international manufacturing partners."
+        }
+      }
+    ]
+  },
+  "presets": [
+    { "name": "FAQ" }
+  ]
+}
+{% endschema %}

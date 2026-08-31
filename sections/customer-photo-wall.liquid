@@ -1,0 +1,60 @@
+{% comment %}
+  Customer photo wall — ported from Homepage.dc.html's "CUSTOMER PHOTO
+  WALL": gray-100 band, SectionHeading + hint copy, 6-up square photo grid.
+{% endcomment %}
+<section class="odf-photo-wall">
+  <div class="odf-container">
+    <div class="odf-photo-wall__head">
+      {%- render 'section-heading', eyebrow: section.settings.eyebrow, title: section.settings.title, uppercase: true -%}
+      <span class="odf-photo-wall__hint">{{ section.settings.hint }}</span>
+    </div>
+    <div class="odf-photo-wall__grid">
+      {%- assign fallback_images = 'odf-belt-before.jpg,odf-fabpro-story.jpg,odf-laser-cutting-sparks.jpg,odf-special-offers.jpg,odf-featured-collection.jpg,odf-customer-project.png' | split: ',' -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'photo' -%}
+          {%- assign fallback_image = fallback_images[forloop.index0] | default: fallback_images[0] -%}
+          {%- if block.settings.image -%}
+            {%- assign photo_url = block.settings.image | image_url: width: 500 -%}
+          {%- else -%}
+            {%- assign photo_url = fallback_image | asset_url -%}
+          {%- endif -%}
+          <img src="{{ photo_url }}" alt="Customer photo" loading="lazy" width="300" height="300" {{ block.shopify_attributes }}>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer photo wall",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "On the tools" },
+    { "type": "text", "id": "title", "label": "Title", "default": "From your workshops" },
+    { "type": "text", "id": "hint", "label": "Hint text", "default": "Tag @odfab to get featured" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "default": {
+    "blocks": [
+      { "type": "photo", "settings": {} },
+      { "type": "photo", "settings": {} },
+      { "type": "photo", "settings": {} },
+      { "type": "photo", "settings": {} },
+      { "type": "photo", "settings": {} },
+      { "type": "photo", "settings": {} }
+    ]
+  },
+  "presets": [
+    { "name": "Customer photo wall" }
+  ]
+}
+{% endschema %}

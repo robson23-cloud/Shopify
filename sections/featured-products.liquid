@@ -1,0 +1,90 @@
+{% comment %}
+  Featured products — ported from Homepage.dc.html's "FEATURED PRODUCTS"
+  section. Per the redesign brief, this stays the fixed four-item demo set
+  from the design (Fabpro Welding Belt, Fabpro Welding Jacket, VT-VZ
+  Handbrake Kit, ODFab Welding Table) rather than a live collection, so
+  each card's fields are editable blocks with the design's copy as defaults.
+{% endcomment %}
+<section class="odf-container" style="padding:60px 15px">
+  <div class="odf-section-head-row">
+    {%- render 'section-heading', eyebrow: 'Built to outlast the shift', title: 'Shop bestsellers', uppercase: true -%}
+    {%- render 'button', label: 'View all', url: routes.all_products_collection_url, variant: 'outline-dark' -%}
+  </div>
+  <div class="odf-product-grid">
+    {%- assign fallback_images = 'odf-belt-hero.jpg,odf-welding-jacket.jpg,odf-handbrake-kit.jpg,odf-welding-table.png' | split: ',' -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'product' -%}
+        {%- assign fallback_image = fallback_images[forloop.index0] | default: fallback_images[0] -%}
+        {%- if block.settings.image -%}
+          {%- assign product_image_url = block.settings.image | image_url: width: 800 -%}
+        {%- else -%}
+          {%- assign product_image_url = fallback_image | asset_url -%}
+        {%- endif -%}
+        <div {{ block.shopify_attributes }}>
+          {%- render 'product-card',
+            image_url: product_image_url,
+            title: block.settings.title,
+            price: block.settings.price,
+            badge: block.settings.badge,
+            badge_tone: block.settings.badge_tone,
+            url: block.settings.url
+          -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "price", "label": "Price" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)" },
+        {
+          "type": "select",
+          "id": "badge_tone",
+          "label": "Badge tone",
+          "options": [
+            { "value": "primary", "label": "Red (Bestseller)" },
+            { "value": "dark", "label": "Dark (Made to order)" },
+            { "value": "warning", "label": "Yellow" }
+          ],
+          "default": "primary"
+        },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "default": {
+    "blocks": [
+      {
+        "type": "product",
+        "settings": { "title": "Fabpro Welding Belt", "price": "$195.00", "badge": "Bestseller", "badge_tone": "primary", "url": "/collections/all" }
+      },
+      {
+        "type": "product",
+        "settings": { "title": "Fabpro Welding Jacket", "price": "$170.00", "url": "/collections/all" }
+      },
+      {
+        "type": "product",
+        "settings": { "title": "VT–VZ Commodore Hydraulic Handbrake Kit", "price": "$349.00", "url": "/collections/all" }
+      },
+      {
+        "type": "product",
+        "settings": { "title": "ODFab Welding Table", "price": "$1,250.00", "badge": "Made to order", "badge_tone": "dark", "url": "/collections/all" }
+      }
+    ]
+  },
+  "presets": [
+    { "name": "Featured products" }
+  ]
+}
+{% endschema %}

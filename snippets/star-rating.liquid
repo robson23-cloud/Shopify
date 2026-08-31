@@ -1,0 +1,23 @@
+{% comment %}
+  Renders the design system's StarRating (components/commerce/StarRating.jsx).
+
+  Accepts:
+    value  -- 0-5, rounded to nearest whole star (default: 5)
+    count  -- optional review count, renders "N Reviews" when no label given
+    label  -- optional label text, overrides count
+    size   -- star glyph font size in px (default: 14)
+{% endcomment %}
+{%- assign rating_value = value | default: 5 | round -%}
+{%- assign empty_value = 5 | minus: rating_value -%}
+{%- assign star_size = size | default: 14 -%}
+<span class="odf-star-rating">
+  <span class="odf-star-rating__stars" style="font-size:{{ star_size }}px" aria-hidden="true">
+    {%- for i in (1..rating_value) -%}★{%- endfor -%}{%- for i in (1..empty_value) -%}☆{%- endfor -%}
+  </span>
+  <span class="odf-visually-hidden">{{ value }} out of 5 stars</span>
+  {%- if label -%}
+    <span class="odf-star-rating__label">{{ label }}</span>
+  {%- elsif count -%}
+    <span class="odf-star-rating__label">{{ count }} Reviews</span>
+  {%- endif -%}
+</span>

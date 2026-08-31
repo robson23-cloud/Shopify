@@ -1,0 +1,137 @@
+{% comment %}
+  Why FabPro + reviews — ported from Homepage.dc.html's "WHY FABPRO +
+  REVIEWS" section: a SectionHeading, three FeatureCards, a 3-up review
+  grid, and a centered overall StarRating.
+{% endcomment %}
+<section class="odf-container" style="padding:70px 15px">
+  {%- render 'section-heading',
+    eyebrow: section.settings.eyebrow,
+    title: section.settings.title,
+    subtitle: section.settings.subtitle,
+    uppercase: true
+  -%}
+
+  <div class="odf-feature-grid">
+    {%- assign fallback_images = 'odf-belt-adjustable.jpg,odf-belt-clasp.jpg,odf-belt-after.jpg' | split: ',' -%}
+    {%- assign feature_index = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'feature' -%}
+        {%- assign fallback_image = fallback_images[feature_index] | default: fallback_images[0] -%}
+        {%- if block.settings.image -%}
+          {%- assign feature_image_url = block.settings.image | image_url: width: 700 -%}
+        {%- else -%}
+          {%- assign feature_image_url = fallback_image | asset_url -%}
+        {%- endif -%}
+        <div {{ block.shopify_attributes }}>
+          {%- render 'feature-card', image_url: feature_image_url, title: block.settings.title, body: block.settings.body -%}
+        </div>
+        {%- assign feature_index = feature_index | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="odf-review-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'review' -%}
+        <div class="odf-review-card" {{ block.shopify_attributes }}>
+          {%- render 'star-rating', value: block.settings.stars -%}
+          <p class="odf-review-card__quote">{{ block.settings.quote }}</p>
+          <span class="odf-review-card__name">{{ block.settings.name }}</span>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="odf-rating-center">
+    {%- render 'star-rating', value: 5, label: section.settings.rating_label, size: 16 -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why FabPro",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why choose our belt" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Built by the people who actually use it" },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Tired of your standard 3M Adflo belt sagging, stretching, or failing mid-shift? We were too. That's why we created Fabpro."
+    },
+    { "type": "text", "id": "rating_label", "label": "Overall rating label", "default": "4.9★ Rated by 50+ Verified Welders" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Body" }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "label": "Reviewer" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "feature",
+        "settings": {
+          "title": "Fully adjustable",
+          "body": "Fits 32\" waists and below through to the biggest rigs in the shop — no sag, no slip, no stretch."
+        }
+      },
+      {
+        "type": "feature",
+        "settings": {
+          "title": "High quality clasp",
+          "body": "Our clasp isn't just striking to look at—it's built to withstand the rigors of daily wear on the workshop floor."
+        }
+      },
+      {
+        "type": "feature",
+        "settings": {
+          "title": "Replaces the stock belt",
+          "body": "Drop-in replacement for the standard PAPR belt. Ships next business day from Perth."
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "stars": 5,
+          "quote": "Six months of daily grinding and welding and it still sits exactly where I put it. The stock belt lasted three weeks.",
+          "name": "Jake M — Boilermaker, WA"
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "stars": 5,
+          "quote": "Ordered Monday, on the tools Wednesday. Clasp is a tank. Should have bought one a year ago.",
+          "name": "Sam T — Fabricator, QLD"
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "stars": 4,
+          "quote": "Sent them a DXF Friday arvo, had cut parts the next week. Tolerances were spot on for the fixture I was building.",
+          "name": "Dean R — Workshop owner, VIC"
+        }
+      }
+    ]
+  },
+  "presets": [
+    { "name": "Why FabPro" }
+  ]
+}
+{% endschema %}

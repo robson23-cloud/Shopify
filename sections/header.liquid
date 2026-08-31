@@ -1,0 +1,96 @@
+{% comment %}
+  Site header — ported from SiteHeader.dc.html: a sticky red announcement
+  bar over an ink navbar with a 10px top-corner radius sitting on the red
+  band, logo left, centered nav, and search/account/cart icon discs right.
+{% endcomment %}
+<header class="odf-header" data-header data-announcement>
+  <div class="odf-announcement odf-announcement__slides">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'announcement' -%}
+        <span class="odf-announcement__slide{% if forloop.first %} is-active{% endif %}" data-announcement-slide>
+          <i class="fa-solid fa-circle-check" style="color:var(--odf-green);font-size:12px" aria-hidden="true"></i>
+          {{ block.settings.text }}
+        </span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="odf-header__band">
+    <div class="odf-container">
+      <nav class="odf-header__nav" aria-label="Main">
+        <a href="{{ routes.root_url }}" class="odf-header__logo">
+          <img
+            src="{{ 'odf-logo-fabpro-small.png' | asset_url }}"
+            alt="{{ shop.name | default: 'FabPro by Onedown Fab' }}"
+            width="270" height="38"
+          >
+        </a>
+
+        <button type="button" class="odf-header__burger" data-header-burger aria-label="Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <ul class="odf-header__links" data-header-links>
+          {%- assign nav_menu = section.settings.menu -%}
+          {%- if nav_menu.links.size > 0 -%}
+            {%- for link in nav_menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.active %} class="is-active"{% endif %}>{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.root_url }}" class="{% if request.page_type == 'index' %}is-active{% endif %}">Home</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}">Shop</a></li>
+            <li><a href="{{ pages['laser-cutting'].url | default: '/pages/laser-cutting' }}">Laser Cutting</a></li>
+            <li><a href="{{ blogs.news.url | default: '/blogs/news' }}">Blog</a></li>
+          {%- endif -%}
+        </ul>
+
+        <div class="odf-header__actions">
+          {%- render 'icon-disc', fa: 'fa-solid fa-magnifying-glass', label: 'Search', url: routes.search_url -%}
+          {%- render 'icon-disc', fa: 'fa-solid fa-user', label: 'Account', url: routes.account_url -%}
+          <span style="position:relative;display:inline-flex">
+            {%- render 'icon-disc', fa: 'fa-solid fa-bag-shopping', label: 'Cart', url: routes.cart_url -%}
+            {%- if cart.item_count > 0 -%}
+              <span class="odf-header__cart-count">{{ cart.item_count }}</span>
+            {%- endif -%}
+          </span>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu",
+      "info": "Defaults to Home / Shop / Laser Cutting / Blog when this menu is empty."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Message",
+          "default": "Designed in Australia by Welders"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "announcement", "settings": { "text": "Designed in Australia by Welders" } },
+      { "type": "announcement", "settings": { "text": "Ships Next Business Day" } },
+      { "type": "announcement", "settings": { "text": "4.9★ Rated by 50+ Verified Welders" } }
+    ]
+  }
+}
+{% endschema %}
